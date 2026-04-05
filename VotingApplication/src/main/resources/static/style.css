@@ -1,0 +1,120 @@
+
+.option-row {
+    display: flex;
+    align-items: center;
+    margin-bottom: 20px;
+    padding: 10px;
+}
+
+
+.option-row input[type="radio"] {
+    width: 25px;
+    height: 25px;
+    cursor: pointer;
+}
+
+
+.option-row label {
+    display: flex;
+    align-items: center;
+    cursor: pointer;
+    width: 100%;
+}
+
+
+.flog-icon {
+    width: 60px;
+    height: 40px;
+    margin: 0 20px;
+    border-radius: 4px;
+    object-fit: cover;
+    box-shadow: 2px 2px 5px rgba(0,0,0,0.2);
+}
+
+
+.party-name {
+    font-size: 24px;
+    font-weight: bold;
+    color: #333;
+}
+body {
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    margin: 0;
+}
+
+
+.container {
+    background: #ffffff;
+    padding: 40px;
+    border-radius: 15px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+    width: 100%;
+    max-width: 400px;
+    text-align: center;
+}
+
+h2 {
+    color: #333;
+    margin-bottom: 25px;
+    font-weight: 600;
+}
+
+
+input {
+    width: 100%;
+    padding: 12px 15px;
+    margin: 10px 0;
+    display: inline-block;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    box-sizing: border-box;
+    transition: 0.3s;
+    font-size: 14px;
+}
+
+input:focus {
+    border-color: #764ba2;
+    outline: none;
+    box-shadow: 0 0 8px rgba(118, 75, 162, 0.2);
+}
+
+
+button {
+    width: 100%;
+    background-color: #667eea;
+    color: white;
+    padding: 14px 20px;
+    margin: 20px 0 10px 0;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 16px;
+    font-weight: bold;
+    transition: background-color 0.3s ease;
+}
+
+button:hover {
+    background-color: #5a67d8;
+}
+
+
+a {
+    color: #764ba2;
+    text-decoration: none;
+    font-size: 14px;
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+
+.message {
+    font-size: 13px;
+    margin-top: 10px;
+}

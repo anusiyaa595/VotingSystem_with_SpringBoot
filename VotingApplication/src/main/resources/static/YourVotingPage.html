@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Voting Page</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container">
+  <h2>Select Candidate</h2>
+  <div class="option-row" onclick="selectRadio('tvk')">
+    <input type="radio" id="tvk" name="candidate" value="TVK">
+    <img src="img.png" class="flog-icon">
+    <span class="party-name">TVK</span>
+  </div>
+
+  <div class="option-row" onclick="selectRadio('admk')">
+    <input type="radio" id="admk" name="candidate" value="ADMK">
+    <img src="img_2.png" class="flog-icon">
+    <span class="party-name">ADMK</span>
+  </div>
+
+  <div class="option-row" onclick="selectRadio('dmk')">
+    <input type="radio" id="dmk" name="candidate" value="DMK">
+    <img src="img_1.png" class="flog-icon">
+    <span class="party-name">DMK</span>
+  </div><br>
+  <button onclick="submitVote()">Submit Vote</button><br><br>
+  <button onclick="window.location.href='/VotingResults.html'">View Results</button>
+</div>
+
+<script>
+  function selectRadio(id) {
+      document.getElementById(id).checked = true;
+  }
+async function submitVote() {
+      const selected = document.querySelector('input[name="candidate"]:checked');
+
+      if (!selected) {
+          alert("Please select a candidate!");
+          return;
+      }
+      console.log("Selected:", selected.value);
+      const response = await fetch("http://localhost:8080/api/vote", {
+          method: "POST",
+          headers: {
+              "Content-Type": "application/x-www-form-urlencoded"
+          },
+          body: new URLSearchParams({
+              candidate: selected.value
+          }),
+          credentials: "include"
+      });
+          const result = await response.text();
+          alert(result);
+          if (response.ok) {
+          window.location.href = "/VotingResults.html";
+      }
+  }
+</script>
+</body>
+</html>

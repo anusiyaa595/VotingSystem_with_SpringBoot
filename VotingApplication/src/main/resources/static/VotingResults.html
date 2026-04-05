@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Voting Results</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="container">
+  <h2>Live Election Results </h2>
+  <table border="1" style="width:100%; text-align:center;">
+    <thead>
+    <tr>
+      <th>Candidate Name</th>
+      <th>Total Votes</th>
+    </tr>
+    </thead>
+    <tbody id="tableBody">
+    </tbody>
+  </table><br>
+  <button onclick="loadResults()">Refresh Data</button>
+  <br><br>
+  <a href="VotingLogin.html"> Back to Login</a>
+</div>
+
+<script>
+  async function loadResults() {
+      try {
+          const response = await fetch("http://localhost:8080/api/results");
+
+          if (!response.ok) {
+              alert("Error loading results ");
+              return;
+          }
+          const data = await response.json();
+          let rows = "";
+          for (let candidate in data) {
+              rows += `
+                  <tr>
+                      <td>${candidate}</td>
+                      <td>${data[candidate]}</td>
+                  </tr>
+              `;
+          }
+          document.getElementById("tableBody").innerHTML = rows;
+          } catch (error) {
+          alert("Server Error");
+          console.error(error);
+      }
+  }
+  window.onload = loadResults;
+</script>
+</body>
+</html>
